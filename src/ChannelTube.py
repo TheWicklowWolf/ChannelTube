@@ -660,12 +660,16 @@ class DataHandler:
                 token = media_tokens.get("Jellyfin")
                 address = media_servers.get("Jellyfin")
                 self.general_logger.warning("Attempting Jellyfin Sync")
-                url = f"{address}/Library/Refresh?api_key={token}"
-                response = requests.post(url)
+                
+                url = f"{self.jellyfin_address.rstrip('/')}/Library/Refresh"
+                headers = {"Authorization": f'MediaBrowser Token="{self.jellyfin_token}"'}
+                
+                response = requests.post(url, headers=headers, timeout=30)
                 if response.status_code == 204:
                     self.general_logger.warning("Jellyfin Library refresh request successful.")
                 else:
                     self.general_logger.warning(f"Jellyfin Error: {response.status_code}, {response.text}")
+                    
             except Exception as e:
                 self.general_logger.warning(f"Jellyfin Library scan failed: {str(e)}")
 
