@@ -661,8 +661,8 @@ class DataHandler:
                 address = media_servers.get("Jellyfin")
                 self.general_logger.warning("Attempting Jellyfin Sync")
                 
-                url = f"{self.jellyfin_address.rstrip('/')}/Library/Refresh"
-                headers = {"Authorization": f'MediaBrowser Token="{self.jellyfin_token}"'}
+                url = f"{address.rstrip('/')}/Library/Refresh"
+                headers = {"Authorization": f'MediaBrowser Token="{token}"'}
                 
                 response = requests.post(url, headers=headers, timeout=30)
                 if response.status_code == 204:
